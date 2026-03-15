@@ -6,9 +6,9 @@ import { BRAND_DESCRIPTION, BRAND_NAME } from "@/utils/brand";
 export const metadata: Metadata = {
   applicationName: BRAND_NAME,
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
   },
   title: {
     default: BRAND_NAME,

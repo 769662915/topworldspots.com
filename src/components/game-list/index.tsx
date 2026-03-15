@@ -15,14 +15,18 @@ interface Props {
 export default function GameList({ data, locale, channel, spanIndex, accent }: Props) {
   return (
     <Grid
-      templateRows="repeat(3, 1fr)"
-      templateColumns="repeat(3, 1fr)"
-      gap={{ base: 3, md: 4, lg: 6 }}
+      templateRows={{ base: "repeat(4, minmax(0, 1fr))", md: "repeat(3, minmax(0, 1fr))" }}
+      templateColumns={{ base: "repeat(2, minmax(0, 1fr))", md: "repeat(3, minmax(0, 1fr))" }}
+      gap={{ base: 3, md: 4, lg: 5 }}
     >
       {data?.map((game, index) => {
         const span = index === spanIndex ? 2 : 1;
         return (
-          <GridItem key={index} rowSpan={span} colSpan={span}>
+          <GridItem
+            key={index}
+            rowSpan={{ base: index === spanIndex ? 2 : 1, md: span }}
+            colSpan={{ base: index === spanIndex ? 2 : 1, md: span }}
+          >
             <GameItem
               data={game}
               locale={locale}

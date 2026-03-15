@@ -121,11 +121,11 @@ export default async function PrivacyPolicyPage({
             overflow="hidden"
             rounded={{ base: "28px", md: "36px" }}
             border="1px solid"
-            borderColor="whiteAlpha.120"
-            bg="linear-gradient(140deg, rgba(7, 14, 29, 0.98), rgba(8, 28, 54, 0.94) 45%, rgba(14, 71, 78, 0.72))"
+            borderColor="rgba(18, 29, 41, 0.08)"
+            bg="linear-gradient(145deg, rgba(255, 252, 247, 0.96), rgba(241, 232, 218, 0.92) 52%, rgba(227, 236, 240, 0.92))"
             px={{ base: 5, md: 7, lg: 8 }}
             py={{ base: 5, md: 7, lg: 8 }}
-            boxShadow="0 28px 90px rgba(0, 0, 0, 0.36)"
+            boxShadow="0 24px 64px rgba(19, 29, 39, 0.08)"
           >
             <Box
               position="absolute"
@@ -134,7 +134,7 @@ export default async function PrivacyPolicyPage({
               w="280px"
               h="280px"
               rounded="full"
-              bg="rgba(76, 243, 255, 0.22)"
+              bg="rgba(111, 151, 173, 0.16)"
               filter="blur(110px)"
               pointerEvents="none"
             />
@@ -145,7 +145,7 @@ export default async function PrivacyPolicyPage({
                   fontWeight={700}
                   textTransform="uppercase"
                   letterSpacing="0.34em"
-                  color="brand.300"
+                  color="brand.600"
                 >
                   {t("eyebrow")}
                 </Text>
@@ -154,14 +154,12 @@ export default async function PrivacyPolicyPage({
                   fontFamily="heading"
                   fontSize={{ base: "3xl", md: "5xl", lg: "6xl" }}
                   lineHeight={0.96}
-                  letterSpacing="0.05em"
-                  textTransform="uppercase"
-                  color="whiteAlpha.980"
+                  color="canvas.900"
                   maxW="12ch"
                 >
                   {t("title", { brandName })}
                 </Text>
-                <Text maxW="4xl" color="whiteAlpha.760" lineHeight={1.9}>
+                <Text maxW="4xl" color="rgba(18, 29, 41, 0.72)" lineHeight={1.9}>
                   {t("summary", { domain: BRAND_DOMAIN })}
                 </Text>
                 <Tag
@@ -169,10 +167,10 @@ export default async function PrivacyPolicyPage({
                   px={4}
                   py={2}
                   rounded="full"
-                  bg="rgba(76, 243, 255, 0.14)"
+                  bg="rgba(255, 255, 255, 0.62)"
                   border="1px solid"
-                  borderColor="rgba(76, 243, 255, 0.28)"
-                  color="whiteAlpha.960"
+                  borderColor="rgba(18, 29, 41, 0.12)"
+                  color="canvas.900"
                   fontSize="sm"
                   fontWeight={600}
                 >
@@ -186,18 +184,18 @@ export default async function PrivacyPolicyPage({
                     key={card.key}
                     rounded="28px"
                     border="1px solid"
-                    borderColor="whiteAlpha.120"
-                    bg="rgba(255, 255, 255, 0.05)"
+                    borderColor="rgba(18, 29, 41, 0.08)"
+                    bg="rgba(255, 255, 255, 0.66)"
                     px={{ base: 4, md: 5 }}
                     py={{ base: 4, md: 5 }}
-                    boxShadow="0 18px 48px rgba(0, 0, 0, 0.18)"
+                    boxShadow="0 16px 36px rgba(19, 29, 39, 0.06)"
                   >
                     <Text
                       fontSize="10px"
                       fontWeight={700}
                       textTransform="uppercase"
                       letterSpacing="0.28em"
-                      color="whiteAlpha.620"
+                      color="rgba(18, 29, 41, 0.54)"
                     >
                       {card.label}
                     </Text>
@@ -205,12 +203,12 @@ export default async function PrivacyPolicyPage({
                       mt={3}
                       fontSize={{ base: "lg", md: "xl" }}
                       fontWeight={700}
-                      color="whiteAlpha.980"
+                      color="canvas.900"
                       wordBreak="break-word"
                     >
                       {card.value}
                     </Text>
-                    <Text mt={2} fontSize="sm" lineHeight={1.8} color="whiteAlpha.720">
+                    <Text mt={2} fontSize="sm" lineHeight={1.8} color="rgba(18, 29, 41, 0.68)">
                       {card.detail}
                     </Text>
                   </Box>
@@ -223,7 +221,7 @@ export default async function PrivacyPolicyPage({
                   fontWeight={700}
                   textTransform="uppercase"
                   letterSpacing="0.28em"
-                  color="whiteAlpha.620"
+                  color="rgba(18, 29, 41, 0.54)"
                 >
                   {t("tocLabel")}
                 </Text>
@@ -235,16 +233,16 @@ export default async function PrivacyPolicyPage({
                       href={`#${section.key}`}
                       rounded="full"
                       border="1px solid"
-                      borderColor="whiteAlpha.120"
-                      bg="rgba(255, 255, 255, 0.05)"
+                      borderColor="rgba(18, 29, 41, 0.1)"
+                      bg="rgba(255, 255, 255, 0.62)"
                       px={4}
                       py={3}
                       fontSize="sm"
                       fontWeight={600}
-                      color="whiteAlpha.900"
+                      color="canvas.900"
                       _hover={{
-                        bg: "rgba(76, 243, 255, 0.12)",
-                        borderColor: "rgba(76, 243, 255, 0.28)",
+                        bg: "rgba(18, 29, 41, 0.05)",
+                        borderColor: "rgba(18, 29, 41, 0.18)",
                       }}
                     >
                       {section.title}
@@ -262,24 +260,24 @@ export default async function PrivacyPolicyPage({
                 key={section.key}
                 rounded={{ base: "24px", md: "28px" }}
                 border="1px solid"
-                borderColor="whiteAlpha.120"
-                bg="rgba(9, 18, 36, 0.82)"
+                borderColor="rgba(18, 29, 41, 0.08)"
+                bg="rgba(255, 252, 247, 0.82)"
                 px={{ base: 4, md: 5, lg: 6 }}
                 py={{ base: 4, md: 5, lg: 6 }}
-                boxShadow="0 18px 48px rgba(0, 0, 0, 0.22)"
+                boxShadow="0 18px 48px rgba(19, 29, 39, 0.06)"
                 scrollMarginTop="96px"
               >
                 <Stack spacing={3.5}>
                   <Text
                     fontSize={{ base: "xl", md: "2xl" }}
                     fontWeight={700}
-                    color="whiteAlpha.980"
+                    color="canvas.900"
                   >
                     {section.title}
                   </Text>
                   <Stack spacing={3}>
                     {section.paragraphs.map((paragraph, index) => (
-                      <Text key={`${section.key}-${index}`} lineHeight={1.9} color="whiteAlpha.760">
+                      <Text key={`${section.key}-${index}`} lineHeight={1.9} color="rgba(18, 29, 41, 0.72)">
                         {paragraph}
                       </Text>
                     ))}

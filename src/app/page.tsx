@@ -7,7 +7,7 @@ export default function RootPage() {
         }}
       />
       <noscript>
-        <a href="/en-US">Continue</a>
+        <a href="/en-US">Continue to TopWorldSpots</a>
       </noscript>
     </main>
   );

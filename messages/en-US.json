@@ -1,59 +1,113 @@
 {
   "Common": {
     "Category": "Category",
-    "Play": "Play",
-    "Recommend": "Recommend",
-    "Locales": "Locales",
-    "Introduction": "Introduction",
+    "Play": "Play now",
+    "Recommend": "Featured",
+    "Locales": "Languages",
+    "Introduction": "Why players open this next",
     "Games": "{category} Games",
     "Top": "Top",
     "New": "New",
-    "More": "More",
+    "More": "View all",
     "Previous": "Previous",
     "Next": "Next",
     "PageOf": "Page {page} / {total}",
-    "PrivacyPolicy": "Privacy Policy"
+    "PrivacyPolicy": "Privacy Policy",
+    "Home": "Home",
+    "Sponsored": "Sponsored",
+    "Explore": "Explore",
+    "Spotlight": "Spotlight",
+    "JumpTo": "Jump to {label}",
+    "BrowseCategory": "Browse {category}"
+  },
+  "HomePage": {
+    "eyebrow": "Global browser game atlas",
+    "title": "Find the next browser game worth opening.",
+    "summary": "{brandName} maps standout browser hits, fast sessions and instantly playable favorites into one editorial-style guide.",
+    "primaryCta": "Start with new games",
+    "secondaryCta": "Browse top games",
+    "adCaption": "A featured placement that helps keep the atlas free to explore.",
+    "newTeaserTitle": "New on the map",
+    "newTeaserDescription": "Fresh arrivals and recent uploads for quick discovery.",
+    "topTeaserTitle": "Most opened today",
+    "topTeaserDescription": "Popular browser picks players keep coming back to.",
+    "categoriesEyebrow": "Explore by category",
+    "categoriesTitle": "Choose a route",
+    "categoriesDescription": "Each category acts like a different stop on the map, from fast combat lanes to puzzle detours.",
+    "categoryFallbackLabel": "Coming next",
+    "categoryFallback": "Fresh selections for {category} are being prepared.",
+    "newSectionEyebrow": "New arrivals",
+    "newGridDescription": "Recently added spots with instant-play sessions and quick starts.",
+    "topSectionEyebrow": "Reader favorites",
+    "topGridDescription": "High-traffic games that continue to earn repeat clicks.",
+    "featuredRoutesTitle": "Editor's routes",
+    "featuredRoutesDescription": "Category-based picks for when you already know the mood you want.",
+    "statsRoutesLabel": "Routes",
+    "statsLanguagesLabel": "Languages",
+    "statsInstantLabel": "Instant play"
+  },
+  "CategoryStories": {
+    "fallbackKicker": "Route",
+    "fallbackSummary": "A curated lane of browser picks around {category}.",
+    "action": {
+      "kicker": "Fast lane",
+      "summary": "Combat, chases and reaction-first picks for players who want speed."
+    },
+    "adventure": {
+      "kicker": "Open world",
+      "summary": "Story-led detours, puzzles and exploration-heavy sessions."
+    },
+    "boys": {
+      "kicker": "Workshop",
+      "summary": "Vehicle runs, skill tests and playful experiments with fresh updates."
+    },
+    "shooting": {
+      "kicker": "Target range",
+      "summary": "Aim-first rounds, tactical pressure and quick-fire sessions."
+    },
+    "stickman": {
+      "kicker": "Sketchbook",
+      "summary": "Lean silhouettes, chaotic physics and easy-to-open action."
+    }
+  },
+  "DetailPage": {
+    "eyebrow": "Featured spot",
+    "instantPlay": "Instant browser play",
+    "storyEyebrow": "Before you press play",
+    "storyTitle": "Why this spot is worth a click",
+    "storyDescription": "A quick editorial read, the official description and a few more routes from the same lane.",
+    "recommendDescription": "Keep exploring nearby picks after this stop."
+  },
+  "PlayPage": {
+    "eyebrow": "Leaving TopWorldSpots",
+    "title": "Opening your next browser game",
+    "summary": "If the redirect does not start automatically, use the button below to continue to the game host.",
+    "continue": "Continue to the game",
+    "backHome": "Back to home"
   },
   "NotFoundPage": {
     "Title": "Not Found"
   },
   "Info": {
     "section1": {
-      "title": "Welcome to <tagname>{hostname}</tagname>",
-      "paragraph1": "1. Diverse Game LibraryFrom role-playing adventures and brain-teasing puzzles to fast-paced competitions, we’ve got games for every taste and age group.",
-      "paragraph2": "2. No Downloads RequiredAll games are playable directly in your browser—fast, convenient, and storage-friendly.",
-      "paragraph3": "3. Social Gaming ExperienceChat with fellow players or invite friends to join your game sessions for a more interactive experience.",
-      "paragraph4": "4. Regular UpdatesNew games are added frequently, keeping the platform fresh, fun, and exciting.",
-      "paragraph5": "Whether you're looking for a quick break or hours of entertainment, {brandName} offers a fun and relaxing gaming environment for everyone."
+      "kicker": "Why it works",
+      "title": "A lighter way to browse browser games",
+      "body": "Instead of dropping you into an endless wall of tiles, <tagname>{hostname}</tagname> highlights routes, mood-based picks and quick decisions so it is easier to find something worth opening."
     },
     "section2": {
-        "title": "Explore Exciting Game Categories on <tagname>{hostname}</tagname>",
-        "paragraph1": "Welcome to <tagname>{hostname}</tagname>! Discover a variety of thrilling game categories tailored for every type of player. Here’s a quick look:",
-        "paragraph2": "1. Action",
-        "paragraph3": "Get your adrenaline pumping with fast-paced games that test your reflexes and combat skills in dynamic environments.",
-        "paragraph4": "2. Adventure",
-        "paragraph5": "Embark on epic journeys filled with exploration, puzzles, and story-driven challenges that captivate your imagination.",
-        "paragraph6": "3. Boys",
-        "paragraph7": "Fun and engaging games designed especially for boys, featuring themes like sports, vehicles, and exciting challenges.",
-        "paragraph8": "4. Shooting",
-        "paragraph9": "Sharpen your aim in thrilling shooting games that offer various weapons and intense combat scenarios.",
-        "paragraph10": "5. Stickman",
-        "paragraph11": "Enjoy simple yet addictive stickman-style games with action-packed gameplay and creative challenges.",
-        "paragraph12": "These categories provide a wide range of gaming experiences to satisfy different interests and playing styles."
+      "kicker": "What you'll find",
+      "title": "From fast lanes to slower detours",
+      "body": "<tagname>{hostname}</tagname> curates action, adventure, shooting, stickman and rotating side routes so you can bounce between short sessions, repeat favorites and surprise finds."
     },
     "section3": {
-      "title": "How to Play Online Games at <tagname>{hostname}</tagname>",
-      "paragraph1": "Ready to jump into the exciting world of <tagname>{hostname}</tagname>? Here’s a quick and easy guide to get you started:",
-      "paragraph2": "Step 1: Open your web browser and visit <tagname>{hostname}</tagname>.",
-      "paragraph3": "Step 2: Browse through our extensive game library and find the game that grabs your attention.",
-      "paragraph4": "Step 3: Simply click on your chosen game to start playing – it’s that easy!",
-      "paragraph5": "Step 4: Have fun! Whether you’re playing solo or teaming up with friends, endless entertainment awaits you at <tagname>{hostname}</tagname>.",
-      "paragraph6": "Sign up today and let the adventure begin!"
+      "kicker": "How to use it",
+      "title": "Open, scan, play",
+      "body": "Start with New or Top, open a category route when you know your mood, then jump straight into the game page. Each stop is built for instant browser play with no download step."
     }
   },
   "PrivacyPolicy": {
     "metaTitle": "Privacy Policy",
-    "metaDescription": "Learn how AvariGame collects, uses, and protects information on avarigame.com, including cookies, advertising, analytics, and third-party game providers.",
+    "metaDescription": "Learn how TopWorldSpots collects, uses, and protects information on topworldspots.com, including cookies, advertising, analytics, and third-party game providers.",
     "eyebrow": "Privacy & Data",
     "title": "Privacy Policy for {brandName}",
     "summary": "This policy explains what information we collect on {domain}, how we use it, and how cookies, advertising, analytics, and third-party game providers may process data when you browse the site or launch a game.",
@@ -62,7 +116,7 @@
     "tocLabel": "On this page",
     "cards": {
       "websiteLabel": "Website",
-      "websiteDetail": "Free browser arcade and game discovery portal",
+      "websiteDetail": "Curated browser game atlas and instant-play discovery portal",
       "contactLabel": "Privacy contact",
       "contactDetail": "Use this email for access, correction, or deletion requests",
       "servicesLabel": "Third-party services",

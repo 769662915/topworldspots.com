@@ -1,12 +1,5 @@
 import {
-  Accordion,
-  AccordionButton,
-  AccordionIcon,
-  AccordionItem,
-  AccordionPanel,
   Box,
-  Card,
-  CardBody,
   Link,
   SimpleGrid,
   Stack,
@@ -17,13 +10,6 @@ import { ReactNode } from "react";
 
 import { Locale } from "@/i18n/routing";
 import { getBrandContext } from "@/utils/brand";
-
-const sectionCardStyles = {
-  bg: "rgba(9, 18, 36, 0.9)",
-  border: "1px solid rgba(255, 255, 255, 0.14)",
-  rounded: "28px",
-  boxShadow: "0 18px 48px rgba(0, 0, 0, 0.28)",
-};
 
 export default async function Info({ locale }: { locale: Locale }) {
   const t = await getTranslations({ locale, namespace: "Info" });
@@ -45,125 +31,80 @@ export default async function Info({ locale }: { locale: Locale }) {
   const sections = [
     {
       key: "section1",
+      kicker: t("section1.kicker"),
       title: t.rich("section1.title", {
         hostname: brandName,
         brandName,
         tagname: renderLink,
       }),
-      paragraphs: [
-        t("section1.paragraph1"),
-        t("section1.paragraph2"),
-        t("section1.paragraph3"),
-        t("section1.paragraph4"),
-        t("section1.paragraph5", {
-          brandName,
-        }),
-      ],
+      body: t.rich("section1.body", {
+        brandName,
+        hostname: brandName,
+        tagname: renderLink,
+      }),
     },
     {
       key: "section2",
+      kicker: t("section2.kicker"),
       title: t.rich("section2.title", {
         hostname: brandName,
         tagname: renderLink,
       }),
-      paragraphs: [
-        t.rich("section2.paragraph1", {
-          hostname: brandName,
-          tagname: renderLink,
-        }),
-        t("section2.paragraph2"),
-        t("section2.paragraph3"),
-        t("section2.paragraph4"),
-        t("section2.paragraph5"),
-        t("section2.paragraph6"),
-        t("section2.paragraph7"),
-        t("section2.paragraph8"),
-        t("section2.paragraph9"),
-        t("section2.paragraph10"),
-        t("section2.paragraph11"),
-        t("section2.paragraph12"),
-      ],
+      body: t.rich("section2.body", {
+        hostname: brandName,
+        tagname: renderLink,
+      }),
     },
     {
       key: "section3",
+      kicker: t("section3.kicker"),
       title: t.rich("section3.title", {
         hostname: brandName,
         tagname: renderLink,
       }),
-      paragraphs: [
-        t.rich("section3.paragraph1", {
-          hostname: brandName,
-          tagname: renderLink,
-        }),
-        t.rich("section3.paragraph2", {
-          hostname: brandName,
-          tagname: renderLink,
-        }),
-        t("section3.paragraph3"),
-        t("section3.paragraph4"),
-        t.rich("section3.paragraph5", {
-          hostname: brandName,
-          tagname: renderLink,
-        }),
-      ],
+      body: t.rich("section3.body", {
+        hostname: brandName,
+        tagname: renderLink,
+      }),
     },
   ];
 
   return (
-    <Box py={{ base: 2, md: 4, lg: 6 }}>
-      <SimpleGrid columns={{ base: 1, xl: 2 }} gap={{ base: 4, lg: 5 }}>
-        {sections.map((section, index) => (
-          <Card key={section.key} {...sectionCardStyles}>
-            <CardBody p={{ base: 3, md: 4 }}>
-              <Accordion allowToggle defaultIndex={index === 0 ? [0] : []}>
-                <AccordionItem>
-                  <AccordionButton
-                    px={{ base: 3, md: 4 }}
-                    py={{ base: 3.5, md: 4 }}
-                    rounded="22px"
-                    bg="rgba(255, 255, 255, 0.06)"
-                    border="1px solid"
-                    borderColor="whiteAlpha.140"
-                    _hover={{ bg: "rgba(255, 255, 255, 0.1)" }}
-                  >
-                    <Stack align="start" flex={1} spacing={2} textAlign="left">
-                      <Text
-                        fontSize="10px"
-                        fontWeight={700}
-                        textTransform="uppercase"
-                        letterSpacing="0.3em"
-                        color="brand.300"
-                      >
-                        0{index + 1}
-                      </Text>
-                      <Box
-                        color="rgba(244, 250, 255, 0.96)"
-                        fontWeight={700}
-                        fontSize={{ base: "md", md: "lg" }}
-                      >
-                        {section.title}
-                      </Box>
-                    </Stack>
-                    <AccordionIcon color="rgba(244, 250, 255, 0.82)" />
-                  </AccordionButton>
-                  <AccordionPanel px={{ base: 2, md: 3 }} pt={4} pb={2}>
-                    <Stack spacing={3}>
-                      {section.paragraphs.map((paragraph, paragraphIndex) => (
-                        <Text
-                          key={`${section.key}-${paragraphIndex}`}
-                          fontSize="sm"
-                          lineHeight={1.85}
-                          color="rgba(230, 241, 255, 0.84)"
-                        >
-                          {paragraph}
-                        </Text>
-                      ))}
-                    </Stack>
-                  </AccordionPanel>
-                </AccordionItem>
-              </Accordion>
-            </CardBody>
-          </Card>
+    <Box py={{ base: 2, md: 4, lg: 5 }}>
+      <SimpleGrid columns={{ base: 1, md: 3 }} gap={{ base: 4, lg: 5 }}>
+        {sections.map((section) => (
+          <Box
+            key={section.key}
+            rounded="28px"
+            border="1px solid"
+            borderColor="rgba(18, 29, 41, 0.08)"
+            bg="rgba(255, 252, 247, 0.82)"
+            p={{ base: 4, md: 5 }}
+            boxShadow="0 18px 44px rgba(19, 29, 39, 0.07)"
+          >
+            <Stack spacing={3}>
+              <Text
+                fontSize="10px"
+                fontWeight={700}
+                textTransform="uppercase"
+                letterSpacing="0.28em"
+                color="brand.500"
+              >
+                {section.kicker}
+              </Text>
+              <Box
+                color="canvas.900"
+                fontWeight={700}
+                fontSize={{ base: "lg", md: "xl" }}
+                lineHeight={1.2}
+              >
+                {section.title}
+              </Box>
+              <Text fontSize="sm" lineHeight={1.9} color="rgba(18, 29, 41, 0.72)">
+                {section.body}
+              </Text>
+            </Stack>
+          </Box>
         ))}
       </SimpleGrid>
     </Box>

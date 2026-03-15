@@ -20,9 +20,9 @@ export default function NotFoundView({
         overflow="hidden"
         rounded={{ base: "28px", md: "36px" }}
         border="1px solid"
-        borderColor="whiteAlpha.140"
-        bg="rgba(9, 16, 32, 0.86)"
-        boxShadow="0 24px 90px rgba(0, 0, 0, 0.42)"
+        borderColor="rgba(18, 29, 41, 0.08)"
+        bg="rgba(255, 252, 247, 0.84)"
+        boxShadow="0 24px 64px rgba(19, 29, 39, 0.08)"
         px={{ base: 6, md: 10 }}
         py={{ base: 10, md: 14 }}
       >
@@ -34,7 +34,7 @@ export default function NotFoundView({
           rounded="full"
           bg="brand.300"
           filter="blur(90px)"
-          opacity={0.14}
+          opacity={0.1}
         />
         <Stack spacing={5} position="relative" zIndex={1}>
           <Text
@@ -42,29 +42,28 @@ export default function NotFoundView({
             fontWeight={700}
             textTransform="uppercase"
             letterSpacing="0.36em"
-            color="brand.300"
+            color="brand.600"
           >
             404
           </Text>
           <Heading
             fontSize={{ base: "4xl", md: "6xl" }}
             lineHeight={0.96}
-            textTransform="uppercase"
-            color="whiteAlpha.960"
+            color="canvas.900"
           >
             {title}
           </Heading>
-          <Text maxW="2xl" color="whiteAlpha.720">
+          <Text maxW="2xl" color="rgba(18, 29, 41, 0.68)">
             {brandName}
           </Text>
           <Box>
             <Button
               as="a"
               href={getTargetHref(locale, "/")}
-              bg="brand.300"
-              color="canvas.900"
+              bg="canvas.900"
+              color="rgba(250, 244, 235, 0.96)"
               _hover={{
-                bg: "brand.200",
+                bg: "brand.700",
                 transform: "translateY(-2px)",
               }}
             >

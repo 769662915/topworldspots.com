@@ -9,42 +9,46 @@ export default extendTheme({
   config,
   fonts: {
     heading:
-      '"Orbitron", "Eurostile", "Bank Gothic", "Trebuchet MS", sans-serif',
-    body: '"IBM Plex Sans", "Segoe UI", sans-serif',
+      '"Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif',
+    body: '"Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif',
   },
   semanticTokens: {
     colors: {
       brand: {
-        50: "#d7fbff",
-        100: "#9cf8ff",
-        200: "#68f5ff",
-        300: "#4cf3ff",
-        400: "#17d6e3",
-        500: "#0aa8c0",
-        600: "#087a93",
-        700: "#065668",
-        800: "#043946",
-        900: "#021f28",
+        50: "#eef5f6",
+        100: "#d9e7eb",
+        200: "#bfd5dc",
+        300: "#90b6c5",
+        400: "#6f97ad",
+        500: "#52798f",
+        600: "#3a6076",
+        700: "#29495b",
+        800: "#183241",
+        900: "#0d1d29",
       },
       canvas: {
-        900: "#060b16",
-        800: "#091122",
-        700: "#0d1830",
-        600: "#111f3d",
+        50: "#faf4ea",
+        100: "#f2e8d8",
+        200: "#e5d7c0",
+        300: "#d7c3a4",
+        600: "#445162",
+        700: "#2f3c4c",
+        800: "#1d2b38",
+        900: "#121d29",
       },
       accent: {
-        lime: "#bcff46",
-        orange: "#ffb25b",
-        coral: "#ff6b5b",
-        violet: "#8a7bff",
-      }
+        lime: "#87986d",
+        orange: "#c28a58",
+        coral: "#b86454",
+        violet: "#7e7aa8",
+      },
     },
   },
   components: {
     Button: {
       baseStyle: {
-        fontWeight: 700,
-        letterSpacing: "0.04em",
+        fontWeight: 600,
+        letterSpacing: "0.01em",
         borderRadius: "full",
       },
     },
@@ -53,29 +57,29 @@ export default extendTheme({
         container: {
           borderRadius: "28px",
           border: "1px solid",
-          borderColor: "whiteAlpha.100",
-          bg: "rgba(10, 18, 36, 0.82)",
-          backdropFilter: "blur(18px)",
-          boxShadow: "0 24px 80px rgba(0, 0, 0, 0.38)",
+          borderColor: "rgba(18, 29, 41, 0.08)",
+          bg: "rgba(255, 252, 247, 0.88)",
+          backdropFilter: "blur(12px)",
+          boxShadow: "0 20px 60px rgba(19, 29, 39, 0.08)",
         },
       },
     },
     Menu: {
       baseStyle: {
         list: {
-          bg: "rgba(8, 15, 30, 0.96)",
-          borderColor: "whiteAlpha.200",
+          bg: "rgba(250, 245, 236, 0.96)",
+          borderColor: "rgba(18, 29, 41, 0.12)",
           borderRadius: "20px",
-          boxShadow: "0 24px 60px rgba(0, 0, 0, 0.42)",
+          boxShadow: "0 24px 60px rgba(19, 29, 39, 0.14)",
           p: 2,
         },
         item: {
           borderRadius: "14px",
           _hover: {
-            bg: "whiteAlpha.120",
+            bg: "rgba(18, 29, 41, 0.05)",
           },
           _focus: {
-            bg: "whiteAlpha.120",
+            bg: "rgba(18, 29, 41, 0.05)",
           },
         },
       },
@@ -83,9 +87,9 @@ export default extendTheme({
     Drawer: {
       baseStyle: {
         dialog: {
-          bg: "rgba(8, 15, 30, 0.98)",
-          borderLeft: "1px solid rgba(255, 255, 255, 0.12)",
-          boxShadow: "0 24px 80px rgba(0, 0, 0, 0.5)",
+          bg: "rgba(250, 245, 236, 0.98)",
+          borderLeft: "1px solid rgba(18, 29, 41, 0.12)",
+          boxShadow: "0 24px 80px rgba(19, 29, 39, 0.16)",
         },
       },
     },
@@ -102,13 +106,13 @@ export default extendTheme({
       "html, body": {
         minHeight: "100%",
         scrollBehavior: "smooth",
-        bg: "canvas.900",
+        bg: "canvas.50",
         overflowX: "clip",
       },
       body: {
         minW: "320px",
-        bg: "radial-gradient(circle at top, rgba(12, 46, 82, 0.45), transparent 30%), linear-gradient(180deg, #060b16 0%, #091122 55%, #060914 100%)",
-        color: "whiteAlpha.900",
+        bg: "radial-gradient(circle at top left, rgba(111, 151, 173, 0.12), transparent 30%), radial-gradient(circle at top right, rgba(194, 138, 88, 0.14), transparent 28%), linear-gradient(180deg, #fbf6ee 0%, #f6efe3 50%, #efe6d7 100%)",
+        color: "canvas.900",
         position: "relative",
         fontFeatureSettings: '"ss01" on, "cv01" on',
       },
@@ -118,14 +122,23 @@ export default extendTheme({
         inset: 0,
         pointerEvents: "none",
         bgImage:
-          "linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)",
-        bgSize: "36px 36px",
-        maskImage: "linear-gradient(180deg, rgba(0,0,0,0.42), rgba(0,0,0,0.9))",
-        opacity: 0.28,
+          "linear-gradient(rgba(18, 29, 41, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(18, 29, 41, 0.03) 1px, transparent 1px)",
+        bgSize: "44px 44px",
+        maskImage: "linear-gradient(180deg, rgba(0,0,0,0.22), rgba(0,0,0,0.85))",
+        opacity: 0.35,
+      },
+      "body::after": {
+        content: '""',
+        position: "fixed",
+        inset: 0,
+        pointerEvents: "none",
+        backgroundImage:
+          "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.44), transparent 22%), radial-gradient(circle at 80% 10%, rgba(255,255,255,0.3), transparent 18%)",
+        opacity: 0.4,
       },
       "::selection": {
-        bg: "rgba(76, 243, 255, 0.24)",
-        color: "white",
+        bg: "rgba(111, 151, 173, 0.22)",
+        color: "#121d29",
       },
       a: {
         transition: "all .2s ease",
@@ -163,7 +176,7 @@ export default extendTheme({
         display: "none !important",
       },
       "#description a": {
-        color: "brand.300",
+        color: "brand.600",
       },
     }),
   },

@@ -26,18 +26,54 @@ export const getNavigationHref = (
   return `${pathname}${searchStr}`;
 };
 
+const normalizeLocalizedPath = (pathname: string) => {
+  if (!pathname) {
+    return "/";
+  }
+
+  return pathname.startsWith("/") ? pathname : `/${pathname}`;
+};
+
+const normalizeSearchString = (searchStr?: string) => {
+  if (!searchStr) {
+    return "";
+  }
+
+  return searchStr.startsWith("?") ? searchStr.slice(1) : searchStr;
+};
+
 export const getTargetHref = (
   locale: Locale,
   pathname: string,
   channel?: string | null,
   otherSearchStr?: string
 ) => {
-  return getPathname({
+  const localizedPath = normalizeLocalizedPath(getPathname({
     locale,
     href: {
-      pathname: getNavigationHref(pathname, channel, otherSearchStr),
+      pathname,
     },
-  });
+  }));
+  const searchParams = new URLSearchParams(normalizeSearchString(otherSearchStr));
+
+  if (channel) {
+    searchParams.set("channel", channel);
+  }
+
+  const search = searchParams.toString();
+
+  return search ? `${localizedPath}?${search}` : localizedPath;
+};
+
+export const getTargetHrefWithHash = (
+  locale: Locale,
+  pathname: string,
+  hash: string,
+  channel?: string | null,
+  otherSearchStr?: string
+) => {
+  const normalizedHash = hash.startsWith("#") ? hash : `#${hash}`;
+  return `${getTargetHref(locale, pathname, channel, otherSearchStr)}${normalizedHash}`;
 };
 
 export const randomGames = (len: number, total: number) => {

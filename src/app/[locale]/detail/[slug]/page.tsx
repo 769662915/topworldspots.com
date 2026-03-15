@@ -2,11 +2,11 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
-import { FaCirclePlay } from "react-icons/fa6";
 import {
   Box,
   Button,
   Container,
+  Heading,
   HStack,
   SimpleGrid,
   Stack,
@@ -26,7 +26,6 @@ import GameItem from "@/components/game-item";
 import Header from "@/components/header";
 import Info from "@/components/info";
 import SectionShell from "@/components/section-shell";
-import StarRating from "@/components/star-rating";
 import { ADSENSE_CLIENT, ADSENSE_SLOTS, getCategoryTheme } from "@/configs";
 import { Locale } from "@/i18n/routing";
 import { getTargetHref, sanitizeGameDescription } from "@/utils";
@@ -56,21 +55,24 @@ export async function generateStaticParams() {
   return params.flat();
 }
 
-const getLikes = () => {
-  const min = 3;
-  const max = 5;
-  const number = Math.random() * (max - min) + min;
-  return parseFloat(number.toFixed(1));
+const getLeadDescription = (description: string) => {
+  if (description.length <= 200) {
+    return description;
+  }
+
+  return `${description.slice(0, 197).trimEnd()}...`;
 };
 
 export default async function Page({
   params: { locale, slug },
 }: Props) {
+  const commonT = await getTranslations({ locale, namespace: "Common" });
+  const pageT = await getTranslations({ locale, namespace: "DetailPage" });
+  const storyT = await getTranslations({ locale, namespace: "CategoryStories" });
   const [categories, game] = await Promise.all([
     getCategories(locale),
     getGameDetail(locale, slug),
   ]);
-  const t = await getTranslations({ locale, namespace: "Common" });
 
   const category = categories.find((item) => item.id === game.categoryId);
   if (!category) {
@@ -79,35 +81,43 @@ export default async function Page({
 
   const theme = getCategoryTheme(category.alias);
   const description = sanitizeGameDescription(game.description);
+  const leadDescription = getLeadDescription(description);
   const recommendationPage = await getCategoryPage(locale, category.alias, 1);
   const typeGames = (recommendationPage?.items ?? [])
     .filter((item) => item.id !== slug)
     .slice(0, 18);
+  const hasStory = storyT.has(`${category.alias}.kicker`) && storyT.has(`${category.alias}.summary`);
+  const story = {
+    kicker: hasStory ? storyT(`${category.alias}.kicker`) : storyT("fallbackKicker"),
+    summary: hasStory
+      ? storyT(`${category.alias}.summary`)
+      : storyT("fallbackSummary", { category: category.name }),
+  };
 
   return (
     <>
       <Suspense fallback={null}>
         <Header categories={categories} />
       </Suspense>
-      <Container maxWidth="container.xl" px={{ base: 4, md: 6 }} py={{ base: 5, md: 6, lg: 7 }}>
+      <Container maxWidth="container.xl" px={{ base: 4, md: 6 }} py={{ base: 5, md: 7, lg: 8 }}>
         <Stack spacing={{ base: 5, md: 6 }}>
           <Box
             position="relative"
             overflow="hidden"
-            rounded={{ base: "28px", md: "36px" }}
+            rounded={{ base: "32px", md: "40px" }}
             border="1px solid"
             borderColor={theme.border}
             bg={theme.hero}
-            boxShadow={`0 24px 80px ${theme.glow}`}
+            boxShadow={`0 20px 60px ${theme.glow}`}
           >
             <Box
               position="absolute"
               inset={0}
-              bgImage={`linear-gradient(135deg, rgba(5, 11, 23, 0.84), rgba(5, 11, 23, 0.68)), url(${game.image})`}
+              bgImage={`linear-gradient(135deg, rgba(248, 243, 233, 0.12), rgba(248, 243, 233, 0.02)), url(${game.image})`}
               bgSize="cover"
               bgPosition="center"
-              opacity={0.72}
-              filter="saturate(1.08)"
+              opacity={0.22}
+              filter="saturate(1.02)"
             />
             <SimpleGrid columns={{ base: 1, lg: 12 }} gap={{ base: 0, lg: 8 }} position="relative" zIndex={1}>
               <Box
@@ -119,13 +129,14 @@ export default async function Page({
                 alignItems="center"
               >
                 <Box
-                  rounded={{ base: "26px", md: "30px" }}
+                  rounded={{ base: "28px", md: "30px" }}
                   overflow="hidden"
                   border="1px solid"
-                  borderColor={theme.border}
-                  boxShadow={`0 0 0 1px ${theme.accent} inset, 0 0 40px ${theme.glow}`}
-                  maxW={{ base: "240px", md: "280px", lg: "320px" }}
+                  borderColor="rgba(255, 255, 255, 0.08)"
+                  boxShadow="0 22px 48px rgba(19, 29, 39, 0.18)"
+                  maxW={{ base: "260px", md: "320px", lg: "360px" }}
                   w="full"
+                  bg="linear-gradient(180deg, rgba(12, 24, 35, 0.98), rgba(18, 34, 49, 0.96))"
                 >
                   <Image
                     alt={game.name}
@@ -149,27 +160,36 @@ export default async function Page({
                     fontSize="10px"
                     fontWeight={700}
                     textTransform="uppercase"
-                    letterSpacing="0.34em"
+                    letterSpacing="0.28em"
                     color={theme.accent}
                   >
-                    {category.name}
+                    {pageT("eyebrow")}
                   </Text>
-                  <Text
-                    as="h2"
-                    fontFamily="heading"
-                    fontSize={{ base: "3xl", md: "5xl", lg: "6xl" }}
+                  <Heading
+                    as="h1"
+                    fontSize={{ base: "4xl", md: "5xl", lg: "6xl" }}
                     lineHeight={0.96}
-                    letterSpacing="0.05em"
-                    textTransform="uppercase"
                     color={theme.text}
-                    maxW="12ch"
+                    maxW="11ch"
                   >
                     {game.name}
-                  </Text>
+                  </Heading>
                 </Stack>
 
-                <HStack spacing={4} flexWrap="wrap" align="center">
-                  <StarRating size="14px" rating={getLikes()} color={theme.text} />
+                <HStack spacing={3} flexWrap="wrap" align="center">
+                  <Tag
+                    px={3}
+                    py={1.5}
+                    rounded="full"
+                    bg="rgba(255, 255, 255, 0.6)"
+                    border="1px solid"
+                    borderColor={theme.border}
+                    color={theme.text}
+                    fontSize="xs"
+                    fontWeight={700}
+                  >
+                    {category.name}
+                  </Tag>
                   <Tag
                     px={3}
                     py={1.5}
@@ -181,61 +201,120 @@ export default async function Page({
                     fontSize="xs"
                     fontWeight={700}
                   >
-                    {category.name}
+                    {pageT("instantPlay")}
                   </Tag>
                 </HStack>
 
                 <Text maxW="3xl" lineHeight={1.9} color={theme.muted}>
-                  {description}
+                  {leadDescription}
                 </Text>
 
-                <Box>
+                <HStack spacing={3} flexWrap="wrap">
                   <Button
-                    bg={theme.accent}
-                    color="canvas.900"
+                    bg="canvas.900"
+                    color="rgba(250, 244, 235, 0.98)"
                     size="lg"
-                    minW={{ base: "100%", sm: "280px" }}
+                    minW={{ base: "100%", sm: "260px" }}
                     rounded="full"
                     as="a"
                     rel="noopener noreferrer"
                     href={getTargetHref(locale, `/play/${slug}`)}
-                    rightIcon={<FaCirclePlay />}
                     _hover={{
                       transform: "translateY(-2px)",
-                      boxShadow: `0 0 32px ${theme.glow}`,
+                      bg: "brand.700",
                     }}
                   >
-                    {t("Play")}
+                    {commonT("Play")}
                   </Button>
-                </Box>
+                  <Button
+                    as="a"
+                    href={getTargetHref(locale, `/category/${category.alias}`)}
+                    variant="outline"
+                    borderColor={theme.border}
+                    bg="rgba(255, 255, 255, 0.56)"
+                    color={theme.text}
+                    _hover={{ bg: theme.accentSoft, borderColor: theme.accent }}
+                  >
+                    {commonT("BrowseCategory", { category: category.name })}
+                  </Button>
+                </HStack>
               </Stack>
             </SimpleGrid>
           </Box>
 
           <SectionShell
-            title={t("Games", { category: t("Recommend") })}
+            eyebrow={pageT("storyEyebrow")}
+            title={pageT("storyTitle")}
             accent={theme.accent}
-            description={t("Introduction")}
+            description={pageT("storyDescription")}
           >
-            <Box
-              mb={{ base: 4, md: 5 }}
-              rounded={{ base: "24px", md: "28px" }}
-              border="1px solid"
-              borderColor={theme.border}
-              bg="rgba(9, 16, 32, 0.64)"
-              px={{ base: 3, md: 4 }}
-              py={{ base: 2, md: 3 }}
-              boxShadow={`0 18px 48px ${theme.glow}`}
-            >
-              <ElTemplate
-                id={`goplaygame-detail-recommend-${slug}`}
-                className="adsbygoogle"
-                data-ad-client={ADSENSE_CLIENT}
-                data-ad-slot={ADSENSE_SLOTS.detailRecommend}
-                data-ad-format="autorelaxed"
-                style={{ display: "block" }}
-              />
-            </Box>
+            <SimpleGrid columns={{ base: 1, lg: 12 }} gap={{ base: 4, md: 5 }} mb={{ base: 4, md: 5 }}>
+              <Box
+                gridColumn={{ lg: "span 7" }}
+                rounded="28px"
+                border="1px solid"
+                borderColor="rgba(18, 29, 41, 0.08)"
+                bg="rgba(255, 255, 255, 0.72)"
+                p={{ base: 4, md: 5 }}
+                id="description"
+              >
+                <Stack spacing={3.5}>
+                  <Text
+                    fontSize="10px"
+                    fontWeight={700}
+                    textTransform="uppercase"
+                    letterSpacing="0.24em"
+                    color={theme.accent}
+                  >
+                    {story.kicker}
+                  </Text>
+                  <Text color="rgba(18, 29, 41, 0.72)" lineHeight={1.95}>
+                    {description}
+                  </Text>
+                </Stack>
+              </Box>
+              <Box
+                gridColumn={{ lg: "span 5" }}
+                rounded="28px"
+                border="1px solid"
+                borderColor="rgba(18, 29, 41, 0.08)"
+                bg="rgba(255, 255, 255, 0.72)"
+                p={{ base: 4, md: 5 }}
+              >
+                <Stack spacing={3}>
+                  <Text
+                    fontSize="10px"
+                    fontWeight={700}
+                    textTransform="uppercase"
+                    letterSpacing="0.24em"
+                    color="brand.600"
+                  >
+                    {commonT("Sponsored")}
+                  </Text>
+                  <Text color="rgba(18, 29, 41, 0.7)" lineHeight={1.8}>
+                    {pageT("recommendDescription")}
+                  </Text>
+                  <Box
+                    rounded="24px"
+                    border="1px solid"
+                    borderColor="rgba(18, 29, 41, 0.06)"
+                    bg="rgba(18, 29, 41, 0.04)"
+                    px={{ base: 3, md: 4 }}
+                    py={{ base: 2, md: 3 }}
+                  >
+                    <ElTemplate
+                      id={`topworldspots-detail-recommend-${slug}`}
+                      className="adsbygoogle"
+                      data-ad-client={ADSENSE_CLIENT}
+                      data-ad-slot={ADSENSE_SLOTS.detailRecommend}
+                      data-ad-format="autorelaxed"
+                      style={{ display: "block" }}
+                    />
+                  </Box>
+                </Stack>
+              </Box>
+            </SimpleGrid>
+
             <SimpleGrid gap={{ base: 3, md: 4, lg: 5 }} columns={{ base: 2, sm: 3, md: 4, lg: 5, xl: 6 }}>
               {typeGames.map((item) => (
                 <GameItem
