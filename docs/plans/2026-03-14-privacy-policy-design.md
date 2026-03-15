@@ -2,20 +2,20 @@
 
 ## Goal
 
-Add a localized privacy policy page for `avarigame.com` and align the visible brand across the site so the legal page, footer, metadata, and homepage all reference the same brand identity.
+Add a localized privacy policy page for `topworldspots.com` and align the visible brand across the site so the legal page, footer, metadata, and homepage all reference the same brand identity.
 
 ## Scope
 
 - Add a new localized route at `/[locale]/privacy-policy`
 - Add footer navigation to the privacy policy page
-- Update brand constants from `TopWorldSpots` to `AvariGame`
-- Reference the active domain `avarigame.com`
+- Keep brand constants aligned with `TopWorldSpots`
+- Reference the active domain `topworldspots.com`
 - Publish a site-specific policy that mentions:
   - Google AdSense
   - TikTok Pixel
   - Cookies and similar technologies
   - Redirects to third-party game providers
-  - Privacy contact email `avarigame@gmail.com`
+  - Privacy contact email `topworldspots@gmail.com`
 
 ## Page Structure
 
